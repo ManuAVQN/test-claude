@@ -1,0 +1,19 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import clsx from 'clsx';
+
+export const GlassCard = ({ children, className, delay = 0 }) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay }}
+      className={clsx(
+        "glass-panel rounded-xl p-6 hover:border-primary/30 transition-colors duration-300",
+        className
+      )}
+    >
+      {children}
+    </motion.div>
+  );
+};
